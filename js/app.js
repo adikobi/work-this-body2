@@ -6,10 +6,9 @@ const I={play:ic('M8 5v14l11-7z'),pause:ic('M7 5h4v14H7zM13 5h4v14h-4z'),next:ic
  sound:ic('M4 9v6h4l5 5V4L8 9zM16 8v8a4 4 0 0 0 0-8z'),mute:ic('M4 9v6h4l5 5V4L8 9zM15 9l6 6-1.500 1.500-6-6zM19.500 7.500 21 9l-6 6-1.500-1.500z')};
 const btn=(act,icon,label,cls='')=>`<button class="round ${cls}" data-act="${act}" aria-label="${label}" title="${label}">${icon}</button>`;
 
-/* רמה כמופע ירח */
-const PHASE={1:'M12 3a9 9 0 0 1 0 18a5 9 0 0 0 0-18z',2:'M12 3a9 9 0 0 1 0 18z',3:'M12 3a9 9 0 1 1-.1 0z'};
-const moon=l=>`<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="${PHASE[l]}"/></svg>`;
-const level=e=>`<span class="lvl">${moon(e.level)}${LEVELS[e.level]}</span>`;
+/* סימון רמה: 1 עד 3 פסים */
+const bars=l=>`<span class="bars" aria-hidden="true">${[1,2,3].map(n=>`<i class="${n<=l?'f':''}"></i>`).join('')}</span>`;
+const level=e=>`<span class="lvl">${bars(e.level)}${LEVELS[e.level]}</span>`;
 
 /* אימונים שמורים (בדפדפן הזה) */
 let saved=[],editing=null,draft='';
@@ -62,8 +61,8 @@ function home(){
  <h2>אימונים מוכנים</h2>
  <div class="plans">${saved.map((p,i)=>plan(p,'s'+i,i)).join('')}${PLANS.map((p,i)=>plan(p,'p'+i,i)).join('')}</div>
  <h2>${editing!==null?'עורכים: '+esc(draft):'או בנו אימון משלכם'}</h2>
- ${chips('level',[['all','כל הרמות'],...Object.entries(LEVELS).map(([v,t])=>[v,moon(v)+t])])}
- ${chips('floor',[['all','הכול'],['false','בלי רצפה'],['true','על הרצפה']])}
+ <div class="filters">${chips('floor',[['all','הכול'],['false','בלי רצפה'],['true','על הרצפה']])}
+ ${chips('level',[['all','כל הרמות'],...Object.entries(LEVELS).map(([v,t])=>[v,bars(v)+t])])}</div>
  ${chips('goal',[['all','כל המטרות'],...Object.entries(GOALS)])}
  <div class="grid">${list.map(e=>{const n=picked.indexOf(e.id)+1;return `<article class="card ${n?'on':''}">
   <button class="pick" data-act="pick" data-val="${e.id}" aria-pressed="${!!n}">${fig(e)}<span class="badge">${n||'+'}</span><strong>${e.name}</strong><small>${e.muscles} · ${e.sec} שנ׳</small>${level(e)}</button>
@@ -110,7 +109,6 @@ function tick(){
  const ms=run.paused||run.end-Date.now(),n=Math.max(0,Math.ceil(ms/1000));
  document.getElementById('num').textContent=n;
  document.getElementById('prog').style.strokeDashoffset=100-100*Math.max(0,ms)/run.total;
- document.getElementById('prog').closest('.ring').style.setProperty('--p',1-Math.max(0,ms)/run.total);
  document.getElementById('session').classList.toggle('ending',n<=4);
  if(run.paused)return;
  if(n!==run.sec){run.sec=n;if(n>0&&n<=4)Sound.count(n)}
@@ -132,7 +130,7 @@ const actions={
  filter:b=>{filter[b.dataset.key]=b.dataset.val;home()},
  pick:b=>{const id=b.dataset.val;picked=picked.includes(id)?picked.filter(x=>x!==id):[...picked,id];home()},
  plan:b=>start(planOf(b.dataset.val).ids),
- edit:b=>{const k=b.dataset.val,p=planOf(k);picked=[...p.ids];draft=p.name;editing=k[0]==='s'?+k.slice(1):null;filter={floor:'all',goal:'all',level:'all'};home();app.querySelector('.chips').scrollIntoView({block:'center'})},
+ edit:b=>{const k=b.dataset.val,p=planOf(k);picked=[...p.ids];draft=p.name;editing=k[0]==='s'?+k.slice(1):null;filter={floor:'all',goal:'all',level:'all'};home();app.querySelector('.filters').scrollIntoView({block:'center'})},
  ask:askSave,clear:()=>{reset();home()},
  save:()=>{const name=dlg.querySelector('#pname').value.trim()||'האימון שלי',p={name,ids:[...picked]};editing===null?saved.push(p):saved[editing]=p;store();reset();dlg.close();home();scrollTo(0,0)},
  del:()=>{saved.splice(editing,1);store();reset();dlg.close();home()},
