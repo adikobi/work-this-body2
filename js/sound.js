@@ -11,7 +11,8 @@ const Sound=(()=>{
  return{
   unlock(){try{if(navigator.audioSession)navigator.audioSession.type='playback';ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){}},
   toggle(){return on=!on},get on(){return on},
-  count:n=>tone([1175,988,880,784][n-1],0,.22,.45),
+  count:n=>tone([1175,988,880,831,784][n-1],0,.22,.45),
+  ready:()=>{[392,587,784,988].forEach((f,i)=>tone(f,i*.16,i<3?.35:1.2,.4))},
   work:()=>seq([523,659,1047],.09,.6),
   rest:()=>seq([784,523],.22,.9),
   finish:()=>seq([523,659,784,1047,784,1047],.14,.8)
