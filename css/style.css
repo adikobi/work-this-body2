@@ -137,3 +137,4 @@ aside .week{margin-top:0;gap:3px}
 aside .week b{background:var(--bg)}
 aside .week .did b{background:var(--ink);color:var(--card)}
 }
+@media(min-width:900px){aside{height:calc(100dvh - 24px);max-height:none}}
