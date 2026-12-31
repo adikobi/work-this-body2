@@ -121,7 +121,7 @@ function next(){
  ${stage(e)}
  <div class="side"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/><circle class="prog" id="prog" cx="60" cy="60" r="54" pathLength="100"/></svg><output id="num">${s.sec}</output></div>
  ${howto(e)}<button class="why" data-act="info" data-val="${e.id}">למה זה טוב?</button></div>
- <div class="controls">${btn('stop',I.stop,'סיום')}${btn('pause',I.pause,'השהיה','big')}${btn('next',I.next,'דילוג')}${s.work?'':btn('more','+15','עוד 15 שניות')}</div></section>`;
+<div class="controls">${btn('stop',I.stop,'סיום')}${btn('pause',I.pause,'השהיה','big')}${btn('next',I.next,'דילוג')}</div></section>`;
  animate(e);fitSteps();
  s.work?Sound.work():ready?Sound.ready():Sound.rest();
 }
@@ -169,7 +169,6 @@ const actions={
  start:()=>start(picked),
  info:b=>info(b.dataset.val),close:()=>dlg.close(),
  pause,next,stop:home,home,
- more:()=>{run.end+=15000;run.total+=15000;if(run.paused)run.paused+=15000},
  mute:b=>{b.innerHTML=Sound.toggle()?I.sound:I.mute}
 };
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(b)actions[b.dataset.act](b)});
