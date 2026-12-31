@@ -138,3 +138,15 @@ aside .week b{background:var(--bg)}
 aside .week .did b{background:var(--ink);color:var(--card)}
 }
 @media(min-width:900px){aside{height:calc(100dvh - 24px);max-height:none}}
+
+/* איזון: הכותרת בתוך הפאנל, שני הטורים מתחילים באותו גובה */
+@media(min-width:900px){
+main{padding-top:12px}
+.layout{grid-template-columns:340px minmax(0,1fr)}
+aside header h1{font-size:1.3rem}
+aside header button{background:var(--bg);padding:0 14px}
+aside .week{margin-top:18px}
+section>h2{margin-top:22px}
+.filters{align-items:flex-start;top:0}
+.filters .chips{flex-wrap:wrap}
+}
