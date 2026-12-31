@@ -1,5 +1,5 @@
 /* צבעים */
-:root{color-scheme:dark;--bg:#121116;--card:#1c1a22;--line:#ffffff1f;--ink:#f6f1e7;--mute:#aaa39a;--moon:#f2ddaa;--rest:#bfe8ff;--end:#d93a56;--lilac:#c9b8f5;--hot:#f08a5d}
+:root{color-scheme:dark;--bg:#121116;--card:#1c1a22;--line:#ffffff1f;--ink:#f6f1e7;--mute:#aaa39a;--moon:#f2ddaa;--rest:#bfe8ff;--end:#e8488b;--lilac:#c9b8f5;--hot:#f08a5d}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:18px/1.5 Heebo,sans-serif;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);-webkit-tap-highlight-color:transparent}
 main{max-width:1100px;margin:auto;padding:16px}
@@ -32,7 +32,8 @@ header img{width:44px;height:44px;border-radius:50%}
 .card.on{border-color:var(--moon)}
 .pick{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px;line-height:1.3}
 .pick small{color:var(--mute);font-weight:400}
-.pick>.fig{height:120px}
+.pick{padding-top:40px}.pick>.fig{height:120px}
+.pick>.lvl{position:absolute;top:14px;inset-inline-start:12px}
 .badge{position:absolute;top:8px;inset-inline-end:8px;width:36px;height:36px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:900}
 .on .badge{background:var(--moon);color:var(--bg)}
 .why{color:var(--mute);text-decoration:underline;text-underline-offset:4px}
