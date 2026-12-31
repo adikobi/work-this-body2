@@ -1,4 +1,3 @@
-/* ספרייה: קטגוריות ותרגילים נוספים. עובדת יחד עם data.js, בלי קבצים חיצוניים */
 const CATS={warmup:'חימום',relief:'שחרור צוואר וגב',knee:'חיזוק ויציבות רגליים',core:'ליבה ואגן',upper:'חזה וזרועות',posture:'יציבה וגב',hips:'אגן ועכוז',bed:'במיטה',face:'פנים',stretch:'מתיחות'};
 const PICK={
 warmup:'ankle-circles leg-swings arm-swings cat-cow inchworm',
