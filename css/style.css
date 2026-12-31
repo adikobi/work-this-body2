@@ -1,5 +1,5 @@
 /* צבעים */
-:root{color-scheme:dark;--bg:#2f1421;--card:#121111;--line:#ffffff33;--ink:#f6f1e7;--mute:#aaa39a;--moon:#b6ba8c;--rest:#d7f0fe;--end:#82596a;--lilac:#ededed;--hot:#a2c520}
+:root{color-scheme:dark;--bg:#000000;--card:#121111;--line:#ffffff33;--ink:#f6f1e7;--mute:#aaa39a;--moon:#ffdfdf;--rest:#d7f0fe;--end:#82596a;--lilac:#ededed;--hot:#a2c520}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:18px/1.5 Heebo,sans-serif;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);-webkit-tap-highlight-color:transparent}
 main{max-width:1100px;margin:auto;padding:16px}
