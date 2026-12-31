@@ -23,7 +23,7 @@ header p{color:var(--mute)}
 .plan span{font-weight:400;font-size:.9rem}
 .plan .edit{width:40px;display:grid;place-items:center;opacity:.6}
 .plan .edit .ic{width:19px}
-.play{width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
+.play{width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;flex:none}
 .wide{width:100%;border-radius:99px;background:var(--card);min-height:52px}
 
 .filters{display:flex;gap:8px;align-items:center;margin:16px 0}
@@ -56,7 +56,7 @@ main{max-width:1200px}
 .layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:28px;align-items:start}
 aside{position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow:auto}
 }
-.go{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--ink);color:#fff;border-radius:99px;padding:8px 28px;min-height:52px;font-weight:900}
+.go{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--ink);color:var(--card);border-radius:99px;padding:8px 28px;min-height:52px;font-weight:900}
 .bar .go{padding:8px 20px;min-height:46px}
 .why{color:var(--mute);text-decoration:underline;text-underline-offset:4px}
 
@@ -122,10 +122,9 @@ output{position:relative;font-size:44cqw;font-weight:900;font-variant-numeric:ta
 }
 /* מצב כהה לפי הגדרת המכשיר */
 .plan,.play,.burst{color:#18181b}
+.play{color:var(--card);background:#18181b}
 .play{color:#fff;background:#18181b}
-@media(prefers-color-scheme:dark){
-:root{color-scheme:dark;--bg:#111113;--card:#1e1e22;--line:#ffffff1f;--ink:#f4f4f5;--mute:#a1a1aa}
-.rest .stage{color:#18181b}
-.ending .ring{color:#18181b}
-.nav [aria-current=page]{color:#18181b}
-}
+.bar .why{color:var(--ink)}
+.bar{border:1px solid var(--line)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111113;--card:#1e1e22;--line:#ffffff1f;--ink:#f4f4f5;--mute:#a1a1aa}
+[data-theme=dark] .rest .stage,[data-theme=dark] .ending .ring{color:#18181b}
