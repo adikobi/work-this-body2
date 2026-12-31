@@ -29,7 +29,7 @@ header p{color:var(--mute)}
 .filters{display:flex;gap:8px;align-items:center;margin:16px 0}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .chips button,.filters>button{flex:none;white-space:nowrap;padding:0 16px;border-radius:99px;background:var(--card)}
-.chips [aria-pressed=true],.filters>[aria-pressed=true]{background:var(--ink);color:#fff}
+.chips [aria-pressed=true],.filters>[aria-pressed=true]{background:var(--ink);color:var(--card)}
 dialog .chips{flex-wrap:wrap}
 dialog .chips button{background:var(--bg)}
 dialog .chips [aria-pressed=true]{background:var(--ink)}
@@ -48,7 +48,7 @@ section h3{margin:22px 0 10px;font-size:1.05rem}
 .ex small{color:var(--mute);font-weight:400}
 .ex .why{font-size:.85rem}
 .add{position:absolute;top:8px;inset-inline-end:8px;width:36px;height:36px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
-.on .add{background:var(--ink);color:#fff}
+.on .add{background:var(--ink);color:var(--card)}
 .bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:4px;padding:6px;border-radius:99px;white-space:nowrap;background:var(--card);box-shadow:0 8px 30px #0003;z-index:2}
 .bar button{padding:0 14px}
 @media(min-width:900px){
@@ -80,7 +80,7 @@ input{width:100%;min-height:48px;margin:12px 0;padding:0 14px;border:1px solid v
 .seg{display:flex;align-items:center;gap:4px;margin:6px 0}
 .seg span{flex:1;color:var(--mute)}
 .seg button{min-width:44px;border-radius:99px;background:var(--bg)}
-.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--card)}
 .lvl,.bars{display:inline-flex;align-items:center;gap:4px}
 .bars{align-items:flex-end;height:14px;direction:ltr;gap:2px}
 .bars i{width:4px;height:6px;border-radius:2px;background:currentColor;opacity:.25}
@@ -104,7 +104,7 @@ output{position:relative;font-size:44cqw;font-weight:900;font-variant-numeric:ta
 .side .why{grid-column:1;grid-row:2}
 .controls{display:flex;justify-content:center;align-items:center;gap:18px;direction:ltr}
 .round{width:56px;height:56px;border-radius:50%;background:var(--card);display:grid;place-items:center;flex:none}
-.round.big{width:80px;height:80px;background:var(--ink);color:#fff}
+.round.big{width:80px;height:80px;background:var(--ink);color:var(--card)}
 @media(orientation:landscape){
 .session{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;column-gap:20px}
 .top,.session h1,.controls{grid-column:1/-1}
@@ -113,3 +113,19 @@ output{position:relative;font-size:44cqw;font-weight:900;font-variant-numeric:ta
 }
 .done{min-height:60dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px}
 .burst{font-size:7rem;background:var(--moon);border-radius:50%;width:180px;height:180px;display:grid;place-items:center}
+
+/* לרוחב: מונה, מתחתיו ההסבר */
+@media(orientation:landscape){
+.side{display:flex;flex-direction:column;align-items:center;gap:14px}
+.side .ring{width:min(20vw,28dvh);flex:none}
+.side ol{flex:1 1 0;width:100%;max-width:34em}
+}
+/* מצב כהה לפי הגדרת המכשיר */
+.plan,.play,.burst{color:#18181b}
+.play{color:#fff;background:#18181b}
+@media(prefers-color-scheme:dark){
+:root{color-scheme:dark;--bg:#111113;--card:#1e1e22;--line:#ffffff1f;--ink:#f4f4f5;--mute:#a1a1aa}
+.rest .stage{color:#18181b}
+.ending .ring{color:#18181b}
+.nav [aria-current=page]{color:#18181b}
+}
