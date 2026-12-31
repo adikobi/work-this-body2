@@ -102,16 +102,16 @@ function next(){
  ${howto(e)}<button class="why" data-act="info" data-val="${e.id}">למה זה טוב?</button></div>
  <div class="controls">${btn('stop',I.stop,'סיום')}${btn('pause',I.pause,'השהיה','big')}${btn('next',I.next,'דילוג')}${s.work?'':btn('more','+15','עוד 15 שניות')}</div></section>`;
  animate(e);
- s.work?Sound.work():Sound.rest();
+ s.work?Sound.work():ready?Sound.ready():Sound.rest();
 }
 function tick(){
  if(!run)return;
  const ms=run.paused||run.end-Date.now(),n=Math.max(0,Math.ceil(ms/1000));
  document.getElementById('num').textContent=n;
  document.getElementById('prog').style.strokeDashoffset=100-100*Math.max(0,ms)/run.total;
- document.getElementById('session').classList.toggle('ending',n<=4);
+ document.getElementById('session').classList.toggle('ending',n<=5);
  if(run.paused)return;
- if(n!==run.sec){run.sec=n;if(n>0&&n<=4)Sound.count(n)}
+ if(n!==run.sec){run.sec=n;if(n>0&&n<=5)Sound.count(n)}
  if(ms<=0){if(run.q[run.i].work)run.done++;next()}
 }
 function pause(){
