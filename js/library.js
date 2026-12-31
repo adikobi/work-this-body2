@@ -1,4 +1,4 @@
-/* תרגילים מהאפליקציה הקודמת: מעתיקים את lib/exercises.ts ואת lib/i18n/he.ts לתיקיית legacy */
+/* ספרייה: קטגוריות ותרגילים נוספים. עובדת יחד עם data.js, בלי קבצים חיצוניים */
 const CATS={warmup:'חימום',relief:'שחרור צוואר וגב',knee:'חיזוק ויציבות רגליים',core:'ליבה ואגן',upper:'חזה וזרועות',posture:'יציבה וגב',hips:'אגן ועכוז',bed:'במיטה',face:'פנים',stretch:'מתיחות'};
 const PICK={
 warmup:'ankle-circles leg-swings arm-swings cat-cow inchworm',
@@ -8,7 +8,7 @@ core:'bird-dog heel-taps deadbug plank bicycle-crunch russian-twist bear-hold ho
 upper:'wall-pushup incline-pushup knee-pushup floor-press chest-flyes wide-knee-pushup pullover chest-squeeze scap-retraction arm-circles biceps-curl overhead-triceps-ext elbow-scoops raise-side-opens criss-cross-lifts palm-to-elbow stacked-arm-lifts',
 posture:'cobra towel-pulls superman good-morning clasp-lifts wall-chest-drop',
 hips:'glute-bridge donkey-kick side-lying-leg-raise standing-kickback single-leg-bridge bodyweight-squat sumo-squat',
-bed:'bed-cycling bed-glute-squeeze bed-ankle-pumps bed-chin-tuck bed-belly-draw bed-leg-lowering bed-pillow-squeeze',
+bed:'bed-cycling bed-glute-squeeze bed-ankle-pumps bed-chin-tuck bed-belly-draw bed-leg-lowering bed-pillow-squeeze butterfly straight-knee heel-sit',
 face:'cheek-puffs brow-lift kiss-ceiling tongue-press eye-squeeze closed-smile',
 stretch:'hip-flexor-stretch childs-pose quad-stretch forward-fold calf-stretch hamstring-stretch knees-to-chest triceps-stretch belly-breathing'};
 const REPLACED={squat:'bodyweight-squat',wall:'wall-pushup',calf:'calf-raise',bridge:'glute-bridge',
@@ -23,49 +23,31 @@ function rigPoints([t,a,b,c,d,e,f,g,h],pin){
  const dx=pin.x-j[pin.joint][0],dy=pin.y-j[pin.joint][1];
  return [v(neck,t,10),neck,hip,ef,j.wristF,kf,j.ankleF,eb,j.wristB,kb,j.ankleB].map(p=>`${(p[0]+dx).toFixed(1)},${(p[1]+dy).toFixed(1)}`).join(' ');
 }
-function add(x,he){
- const n=x.motion.keys.length,cues=he.cues,leg=['knee','hips'].includes(x.cat),arm=x.cat==='upper';
- const i=EXERCISES.findIndex(e=>e.id===x.id);
- if(i>=0){if(EXERCISES[i].face&&x.noVisual){EXERCISES[i].cat=x.cat;return}EXERCISES.splice(i,1)}
- EXERCISES.push({id:x.id,cat:x.cat,level:{easy:1,moderate:2,hard:3}[x.level],sec:x.work,alt:x.alternate,
-  surface:STEP.includes(x.id)?'step':MAT.includes(x.id)?'mat':'none',name:he.name,
-  muscles:(he.muscles||[]).join(', '),why:he.benefits.join('. ')+'.',
-  steps:he.steps.map(s=>s.replace(/בכל סט/g,'באמצע הזמן')),
-  hot:leg?['thigh','shin']:arm?['arm']:['torso'],noFig:x.noVisual,rig:true,
-  prop:(x.motion.props||[]).map(p=>p.t==='rect'?`M${p.x} ${p.y}h${p.w}v${p.h}h${-p.w}z`:`M${p.x1} ${p.y1}L${p.x2} ${p.y2}`).join(''),
-  frames:x.motion.keys.map(k=>rigPoints(k,x.motion.pin)),
-  moves:x.motion.keys.map((_,i)=>[(i+1)%n,x.cycle/n,cues[i%cues.length]])});
-}
-/* תרגילים חדשים */
-const lie=(a,b)=>({pin:{joint:'hip',x:110,y:124},keys:[[-90,...a,90,90,90,90],[-90,...b,90,90,90,90]]});
 const still={pin:{joint:'hip',x:100,y:100},keys:[[180,0,0,0,0,0,0,0,0]]};
 const NEW=[
-['straight-knee','bed','יישור ברך בשכיבה',lie([100,80,90,90],[90,90,90,90]),['שכבו על הגב עם מגבת מגולגלת מתחת לברך.','כווצו את הירך ולחצו את הברך אל המגבת.','החזיקו 5 שניות ושחררו.','החליפו רגל באמצע הזמן.'],['ברך ישרה','לחיצה מתונה'],['מחזק את הירך ושומר על יישור הברך']],
-['butterfly','bed','פרפר בשכיבה',lie([150,20,150,20],[120,40,120,40]),['שכבו על הגב, ברכיים כפופות.','הצמידו את כפות הרגליים זו לזו.','תנו לברכיים להיפתח לצדדים, רק עד שנעים.','נשמו לאט, ואז סגרו את הברכיים.'],['ברכיים כבדות','גב רפוי'],['פותח את הירכיים','מרגיע את הגב התחתון']],
-['heel-sit','bed','ישיבה על העקבים',{pin:{joint:'hip',x:100,y:108},keys:[[180,80,-95,80,-95,20,70,20,70],[182,80,-95,80,-95,20,70,20,70]]},['כרעו על משטח רך, כפות הרגליים מתחת לישבן.','הזדקפו כאילו חוט מושך את הראש למעלה.','הניחו ידיים על הירכיים ונשמו.','אם הברכיים מציקות, שימו כרית מאחוריהן או ותרו.'],['גב ארוך','כתפיים רפויות'],['מתרגל ישיבה זקופה']],
-['face-chin','face','הכנסת סנטר נגד סנטר כפול',still,['שבו זקוף והביטו קדימה.','החליקו את הסנטר ישר לאחור.','לחצו את הלשון לחיך והחזיקו 5 שניות.','שחררו וחזרו.'],['סנטר ישר'],['מחזק שרירי צוואר ושומר על יציבה']],
-['jaw-forward','face','לסת קדימה',still,['הרימו מעט את הסנטר.','הזיזו את הלסת התחתונה קדימה בעדינות.','החזיקו 5 שניות ושחררו.','הפסיקו אם יש כאב או נקישה בלסת.'],['תנועה עדינה'],['מפעיל את השרירים מתחת לסנטר']],
-['o-e','face','אותיות או ואי',still,['עגלו שפתיים לצורת "או" גדולה, 3 שניות.','מתחו אותן לחיוך רחב של "אי", 3 שניות.','עברו לאט בין השתיים.','המצח נשאר רפוי.'],['לאט ובטווח מלא'],['מניע את שרירי הפה והלחיים']]
+['face-chin','הכנסת סנטר נגד סנטר כפול',['שבו זקוף והביטו קדימה.','החליקו את הסנטר ישר לאחור.','לחצו את הלשון לחיך והחזיקו 5 שניות.','שחררו וחזרו.'],['סנטר ישר'],['מחזק שרירי צוואר ושומר על יציבה']],
+['jaw-forward','לסת קדימה',['הרימו מעט את הסנטר.','הזיזו את הלסת התחתונה קדימה בעדינות.','החזיקו 5 שניות ושחררו.','הפסיקו אם יש כאב או נקישה בלסת.'],['תנועה עדינה'],['מפעיל את השרירים מתחת לסנטר']],
+['o-e','אותיות או ואי',['עגלו שפתיים לצורת "או" גדולה, 3 שניות.','מתחו אותן לחיוך רחב של "אי", 3 שניות.','עברו לאט בין השתיים.','המצח נשאר רפוי.'],['לאט ובטווח מלא'],['מניע את שרירי הפה והלחיים']]
 ];
-async function loadLibrary(){
- try{
-  const get=f=>fetch('legacy/'+f).then(r=>{if(!r.ok)throw f;return r.text()});
-  const [ex,tr]=await Promise.all([get('exercises.ts'),get('he.ts')]);
-  const a=ex.indexOf('const raw: Exercise[] = ')+24;
-  const raw=new Function('return '+ex.slice(a,ex.indexOf('\n];',a)+3).replace(/;$/,''))();
-  const b=tr.indexOf('= {',tr.indexOf('export const he'))+2;
-  const he=new Function('return '+tr.slice(b,tr.lastIndexOf('};')+1))();
-  for(const ids of Object.values(PICK))for(const id of ids.split(' ')){
-   const x=raw.find(e=>e.id===id),h=he.exercises[id];
-   if(x&&h)add(x,{...h,muscles:x.muscles.primary.map(m=>he.muscles[m]||m)});
-  }
- }catch(e){console.warn('legacy files missing',e)}
- NEW.forEach(([id,cat,name,motion,steps,cues,benefits])=>add({id,cat,level:'easy',work:30,cycle:6,motion,noVisual:cat==='face',muscles:{primary:[]}},{name,steps,cues,benefits}));
- /* מסירים תרגיל ישן רק אם המחליף שלו באמת נטען */
+const EXTRA=[{"id": "incline-pushup", "name": "שכיבות סמיכה בשיפוע", "level": 1, "sec": 40, "floor": false, "muscles": "חזה וזרועות", "hot": ["arm"], "why": "שכיבת סמיכה עם הידיים על ספסל, עדינה יותר לפרקי הידיים ולכתפיים.", "steps": ["הניחו את הידיים על ספסל או משטח יציב, ברוחב קצת גדול מהכתפיים.", "צעדו אחורה עד שהגוף יוצר קו ישר מהראש ועד העקבים.", "הורידו את החזה אל הקצה, כשהמרפקים בזווית של כ-45° מהצלעות.", "דחפו את עצמכם עד שהידיים ישרות. כדי להקשות, בחרו משטח נמוך יותר.", "דגשים: פלאנק מהראש ועד העקבים, מרפקים ב-45°, החזה אל הספסל."], "frames": ["95,75 110,92 130,135 135,100 160,105 140,160 148,182 135,100 160,105 140,160 148,182", "125,88 138,104 148,145 122,125 160,105 152,165 148,182 122,125 160,105 152,165 148,182"], "moves": [[1, 2, "יורדים"], [0, 2, "דוחפים"]], "prop": "M160 185V105H190"},
+{"id": "chest-flyes", "name": "פרפר לחזה", "level": 1, "sec": 40, "floor": true, "muscles": "חזה", "hot": ["arm"], "why": "פותחים ידיים ישרות לרוחב וחובקים חזרה כדי לחזק ולחטב את החזה.", "steps": ["שכבו על הגב עם ברכיים כפופות. החזיקו בקבוק מים מלא או משקולת קלה בכל יד, הידיים מעל החזה עם מרפקים רכים. גם בלי משקל זה בסדר.", "שאפו ופתחו את הידיים לצדדים בקשת איטית, עד שהמרפקים בערך בגובה החזה.", "נשפו וכווצו את החזה כדי להחזיר את הידיים יחד, כאילו אתם מחבקים עץ.", "שמרו על אותה כיפוף במרפקים לאורך כל התנועה. עצרו את ההורדה לפני שמרגישים משיכה בחזית הכתף.", "דגשים: מרפקים רכים וקבועים, מחבקים עץ, פתיחה איטית."], "frames": ["30,172 52,176 105,176 52,150 52,120 135,135 150,182 52,150 52,120 135,135 150,182", "30,172 52,176 105,176 70,165 92,155 135,135 150,182 70,165 92,155 135,135 150,182"], "moves": [[1, 2, "פותחים"], [0, 2, "סוגרים"]]},
+{"id": "wide-knee-pushup", "name": "שכיבות סמיכה רחבות על ברכיים", "level": 1, "sec": 40, "floor": true, "muscles": "חזה", "hot": ["arm"], "why": "ידיים רחבות מהרגיל מעבירות יותר עבודה לחלק החיצוני של החזה.", "steps": ["כרעו על הברכיים והניחו את כפות הידיים על הרצפה, ברוחב של פי אחד וחצי מרוחב הכתפיים.", "לכו עם הידיים קדימה עד שהגוף יוצר קו ישר מהראש עד הברכיים, כשהבטן מכווצת.", "הורידו את החזה לכיוון הרצפה, כשהמרפקים פונים החוצה בזווית של כ-45° עד 60°.", "דחפו חזרה למעלה והדקו את החזה בסוף התנועה, בלי שהאגן יצנח.", "דגשים: ידיים רחבות, קו ישר מהראש עד הברכיים, חזה לרצפה."], "frames": ["45,112 65,125 115,155 50,150 48,182 140,180 172,160 50,150 48,182 140,180 172,160", "45,148 65,160 115,170 38,162 48,182 140,180 172,160 38,162 48,182 140,180 172,160"], "moves": [[1, 2, "יורדים"], [0, 2, "דוחפים"]]},
+{"id": "pullover", "name": "פולאובר בזרועות ישרות", "level": 1, "sec": 40, "floor": true, "muscles": "חזה וגב", "hot": ["arm"], "why": "מניפים זרועות ישרות מעל הראש וחזרה, כדי לעבוד על החזה ועל צדי הגב.", "steps": ["שכבו על הגב עם ברכיים כפופות וכפות רגליים שטוחות, ואחזו בשתי הידיים משקולת קלה או בקבוק מים מלא מעל החזה.", "שאפו והורידו את הזרועות בקשת רחבה מעל הראש אחורה, עם כיפוף קל במרפקים.", "עצרו כשהצלעות מתחילות להיפתח החוצה או כשהגב התחתון מתרומם מהרצפה.", "נשפו והחזירו את הזרועות מעל החזה בעזרת כיווץ של החזה וצדי הגב.", "דגשים: מרפקים רכים, הצלעות נשארות למטה, מושכים עם החזה."], "frames": ["30,172 52,176 105,176 52,146 52,116 135,135 150,182 52,146 52,116 135,135 150,182", "30,172 52,176 105,176 26,160 6,150 135,135 150,182 26,160 6,150 135,135 150,182"], "moves": [[1, 2, "אל מאחורי הראש"], [0, 2, "חוזרים"]]},
+{"id": "chest-squeeze", "name": "לחיצת חזה", "level": 1, "sec": 40, "floor": false, "muscles": "חזה", "hot": ["arm"], "why": "לחצו את כפות הידיים זו לזו בחוזקה כדי להפעיל את שרירי החזה, בלי ציוד.", "steps": ["עמדו זקופים, כפות הידיים צמודות בגובה החזה והמרפקים פונים הצידה.", "לחצו את כפות הידיים זו בזו בכל הכוח, בלי להרים את הכתפיים.", "החזיקו את הלחיצה בקביעות ונשפו דרך שפתיים מכווצות.", "שחררו לאט בשנייה האחרונה, ואז חזרו על התרגיל.", "דגשים: כתפיים למטה ואחורה, לחצו מהחזה, המשיכו לנשום."], "frames": ["100,35 100,60 100,110 80,90 100,85 90,147 86,182 120,90 100,85 110,147 114,182", "100,35 100,60 100,110 88,95 100,78 90,147 86,182 112,95 100,78 110,147 114,182"], "moves": [[1, 2, "לוחצים"], [0, 2, "משחררים"]]},
+{"id": "childs-pose", "name": "תנוחת הילד", "level": 1, "sec": 40, "floor": true, "muscles": "גב", "hot": ["torso"], "why": "מתיחה עדינה של הגב, האגן והכתפיים.", "steps": ["כרעו כשהאגודלים של הרגליים נוגעים זה בזה והברכיים פרושות.", "שבו עם האגן לכיוון העקבים.", "הזיזו את הידיים קדימה והניחו את המצח על הרצפה.", "נשמו לאט אל תוך הגב.", "דגשים: אגן אחורה, ידיים ארוכות, נשימות איטיות."], "frames": ["45,115 68,125 128,125 66,150 64,180 128,178 170,182 66,150 64,180 128,178 170,182", "60,164 82,158 140,154 52,172 24,180 112,180 162,182 52,172 24,180 112,180 162,182"], "moves": [[1, 2, "יושבים לאחור"], [0, 2, "עולים"]]},
+{"id": "knees-to-chest", "name": "ברכיים לחזה", "level": 1, "sec": 40, "floor": true, "muscles": "גב תחתון", "hot": ["torso"], "why": "הרגעת הגב התחתון והאגן אחרי עבודת ליבה ורגליים.", "steps": ["שכבו על הגב עם שתי הברכיים כפופות.", "קרבו את הברכיים בעדינות לחזה וחבקו את השוקיים בידיים.", "תנו לגב התחתון לנוח ולכתפיים להישאר כבדות על הרצפה.", "נשמו לאט אל תוך הבטן.", "דגשים: משיכה עדינה, כתפיים כבדות, נשימות איטיות."], "frames": ["30,172 52,176 105,176 78,180 102,182 135,135 150,182 78,180 102,182 135,135 150,182", "30,172 52,176 105,176 72,152 98,134 92,130 120,145 72,152 98,134 92,130 120,145"], "moves": [[1, 2, "מחבקים ברכיים"], [0, 2, "משחררים"]]},
+{"id": "belly-breathing", "name": "נשימת בטן בשכיבה", "level": 1, "sec": 40, "floor": true, "muscles": "סרעפת ובטן", "hot": ["torso"], "why": "האטת הדופק והרגעת הגוף בסוף האימון.", "steps": ["שכבו על הגב, ברכיים כפופות ויד אחת על הבטן.", "שאפו דרך האף במשך כ-4 שניות ותנו לבטן להתרומם.", "נשפו לאט במשך כ-6 שניות.", "תנו לכתפיים, ללסת ולידיים להתרכך.", "דגשים: נשיפה ארוכה משאיפה, הבטן עולה ראשונה, הכול רך."], "frames": ["30,172 52,176 105,176 75,165 98,170 135,135 150,182 75,165 98,170 135,135 150,182", "30,172 52,176 105,176 75,158 98,158 135,135 150,182 75,158 98,158 135,135 150,182"], "moves": [[1, 2, "שואפים, הבטן עולה"], [0, 2, "נושפים"]]}];
+function loadLibrary(){
  const has=id=>EXERCISES.some(e=>e.id===id);
- PLANS.forEach(p=>p.ids=[...new Set(p.ids.map(i=>has(REPLACED[i])?REPLACED[i]:i))]);
- EXERCISES.splice(0,EXERCISES.length,...EXERCISES.filter(e=>!has(REPLACED[e.id])));
- const old={chin:'relief',side:'relief',squat:'hips',wall:'upper',calf:'knee',bridge:'hips'};
- EXERCISES.forEach(e=>{e.cat??=old[e.id]??e.goals?.[0];e.surface??=e.floor?'mat':'none'});
- const order=Object.keys(CATS);EXERCISES.sort((a,b)=>order.indexOf(a.cat)-order.indexOf(b.cat));
+ EXTRA.forEach(e=>{if(!has(e.id))EXERCISES.push(e)});
+ const frame=rigPoints(still.keys[0],still.pin);
+ NEW.forEach(([id,name,steps,cues,benefits])=>{if(!has(id))EXERCISES.push({id,name,level:1,sec:30,muscles:'פנים ולסת',hot:[],why:benefits.join('. ')+'.',steps,noFig:true,frames:[frame],moves:[[0,3,cues[0]]]})});
+ const order=Object.values(PICK).join(' ').split(' '),key=e=>REPLACED[e.id]||e.id,extraCat={chin:'relief',side:'relief'};
+ EXERCISES.forEach(e=>{
+  e.cat=extraCat[e.id]||Object.keys(PICK).find(c=>PICK[c].split(' ').includes(key(e)))||(NEW.some(n=>n[0]===e.id)?'face':'stretch');
+  e.surface=STEP.includes(e.id)?'step':e.floor||MAT.includes(key(e))?'mat':'none';
+ });
+ const cats=Object.keys(CATS),pos=e=>cats.indexOf(e.cat)*1000+order.indexOf(key(e));
+ EXERCISES.sort((a,b)=>pos(a)-pos(b));
+ return Promise.resolve();
 }
