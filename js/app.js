@@ -1,10 +1,29 @@
 const app=document.getElementById('app'),dlg=document.getElementById('info'),byId=id=>EXERCISES.find(e=>e.id===id);
-let filter={floor:'all',goal:'all'},picked=[],rest=20,rounds=1,run=null,timer,raf,lock;
+let filter={floor:'all',goal:'all',level:'all'},picked=[],rest=10,rounds=1,run=null,timer,raf,lock;
 
 const ic=d=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const I={play:ic('M8 5v14l11-7z'),pause:ic('M7 5h4v14H7zM13 5h4v14h-4z'),next:ic('M18 5v14l-10-7zM4 5h3v14H4z'),stop:ic('M6 6h12v12H6z'),
  sound:ic('M4 9v6h4l5 5V4L8 9zM16 8v8a4 4 0 0 0 0-8z'),mute:ic('M4 9v6h4l5 5V4L8 9zM15 9l6 6-1.500 1.500-6-6zM19.500 7.500 21 9l-6 6-1.500-1.500z')};
 const btn=(act,icon,label,cls='')=>`<button class="round ${cls}" data-act="${act}" aria-label="${label}" title="${label}">${icon}</button>`;
+
+/* רמה כמופע ירח */
+const PHASE={1:'M12 3a9 9 0 0 1 0 18a5 9 0 0 0 0-18z',2:'M12 3a9 9 0 0 1 0 18z',3:'M12 3a9 9 0 1 1-.1 0z'};
+const moon=l=>`<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="${PHASE[l]}"/></svg>`;
+const level=e=>`<span class="lvl">${moon(e.level)}${LEVELS[e.level]}</span>`;
+
+/* אימונים שמורים (בדפדפן הזה) */
+let saved=[],editing=null,draft='';
+try{saved=(JSON.parse(localStorage.getItem('wtb-plans'))||[]).map(p=>({...p,ids:p.ids.filter(byId)})).filter(p=>p.ids.length)}catch(e){}
+const store=()=>{try{localStorage.setItem('wtb-plans',JSON.stringify(saved))}catch(e){alert('לא ניתן לשמור בדפדפן הזה')}};
+const esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+const plan=(p,key,i)=>`<div class="plan c${i%3}"><button data-act="plan" data-val="${key}"><strong>${esc(p.name)}</strong><span>${p.note?p.note+' · ':''}${p.ids.length} תרגילים</span>${I.play}</button><button class="edit" data-act="edit" data-val="${key}">עריכה</button></div>`;
+const planOf=k=>(k[0]==='s'?saved:PLANS)[k.slice(1)];
+function askSave(){
+ dlg.onclose=null;
+ dlg.innerHTML=`<h2>שמירת אימון</h2><input id="pname" maxlength="30" placeholder="שם האימון" value="${esc(draft)}"><button class="go" data-act="save">שמירה</button>${editing!==null?'<button class="why" data-act="del">מחיקת האימון</button>':''}<button class="why" data-act="close">ביטול</button>`;
+ dlg.showModal();
+}
+const reset=()=>{picked=[];editing=null;draft=''};
 
 /* דמות */
 const pose=s=>s.split(' ').map(p=>p.split(',').map(Number));
@@ -27,38 +46,38 @@ function animate(e){
   const [to,dur,cue]=e.moves[i],from=e.moves.at(i-1)[0],k=calm?1:(1-Math.cos(Math.PI*t/dur))/2;
   g.innerHTML=body(e,f[from].map((p,j)=>p.map((v,x)=>v+(f[to][j][x]-v)*k)));
   document.getElementById('cue').textContent=cue;
-  document.getElementById('pace').style.transform=`scaleX(${t/dur})`;
   raf=requestAnimationFrame(step);
  };
  raf=requestAnimationFrame(step);
 }
-const stage=e=>`<div class="stage">${fig(e,'live')}<div class="cue" id="cue"></div><div class="pace"><i id="pace"></i></div></div>`;
+const stage=e=>`<div class="stage">${fig(e,'live')}<div class="cue" id="cue"></div></div>`;
 const howto=e=>`<ol>${e.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`;
 
 /* מסך הבית */
 const chips=(key,list)=>`<div class="chips">${list.map(([v,t])=>`<button data-act="filter" data-key="${key}" data-val="${v}" aria-pressed="${filter[key]===v}">${t}</button>`).join('')}</div>`;
 function home(){
  stop();
- const list=EXERCISES.filter(e=>(filter.floor==='all'||String(e.floor)===filter.floor)&&(filter.goal==='all'||e.goals.includes(filter.goal)));
+ const list=EXERCISES.filter(e=>(filter.floor==='all'||String(e.floor)===filter.floor)&&(filter.level==='all'||String(e.level)===filter.level)&&(filter.goal==='all'||e.goals.includes(filter.goal)));
  app.innerHTML=`<header><img src="icons/logo.png" alt="" onerror="this.remove()"><b dir="ltr">work-this-body</b></header>
- <h1>יאללה, זזים!</h1>
  <h2>אימונים מוכנים</h2>
- <div class="plans">${PLANS.map((p,i)=>`<button class="plan" data-act="plan" data-val="${i}"><strong>${p.name}</strong><span>${p.note} · ${p.ids.length} תרגילים</span>${I.play}</button>`).join('')}</div>
- <h2>או בנו אימון משלכם</h2>
+ <div class="plans">${saved.map((p,i)=>plan(p,'s'+i,i)).join('')}${PLANS.map((p,i)=>plan(p,'p'+i,i)).join('')}</div>
+ <h2>${editing!==null?'עורכים: '+esc(draft):'או בנו אימון משלכם'}</h2>
+ ${chips('level',[['all','כל הרמות'],...Object.entries(LEVELS).map(([v,t])=>[v,moon(v)+t])])}
  ${chips('floor',[['all','הכול'],['false','בלי רצפה'],['true','על הרצפה']])}
  ${chips('goal',[['all','כל המטרות'],...Object.entries(GOALS)])}
  <div class="grid">${list.map(e=>{const n=picked.indexOf(e.id)+1;return `<article class="card ${n?'on':''}">
-  <button class="pick" data-act="pick" data-val="${e.id}" aria-pressed="${!!n}">${fig(e)}<span class="badge">${n||'+'}</span><strong>${e.name}</strong><small>${e.muscles} · ${e.sec} שנ׳</small></button>
+  <button class="pick" data-act="pick" data-val="${e.id}" aria-pressed="${!!n}">${fig(e)}<span class="badge">${n||'+'}</span><strong>${e.name}</strong><small>${e.muscles} · ${e.sec} שנ׳</small>${level(e)}</button>
   <button class="why" data-act="info" data-val="${e.id}">למה זה טוב?</button></article>`}).join('')||'<p>אין תרגילים בסינון הזה.</p>'}</div>
  <div class="dock"><label>מנוחה<select id="rest">${[10,20,30].map(n=>`<option value="${n}" ${n===rest?'selected':''}>${n} שנ׳</option>`).join('')}</select></label>
  <label>סבבים<select id="rounds">${[1,2,3].map(n=>`<option ${n===rounds?'selected':''}>${n}</option>`).join('')}</select></label>
+ ${picked.length?'<button class="why" data-act="ask">שמירה</button><button class="why" data-act="clear">ניקוי</button>':''}
  <button class="go" data-act="start" ${picked.length?'':'disabled'}>${I.play}${picked.length?`התחלה (${picked.length})`:'בחרו תרגילים'}</button></div>`;
 }
 
 function info(id){
  const e=byId(id),was=run&&run.paused;
  if(run&&!was)pause();
- dlg.innerHTML=`<h2>${e.name}</h2>${fig(e)}<h3>למה זה טוב</h3><p>${e.why}</p><h3>מה עובד</h3><p>${e.muscles}</p><h3>איך עושים</h3>${howto(e)}<h3>גרסה קלה יותר</h3><p>${e.easy}</p><button class="go" data-act="close">הבנתי</button>`;
+ dlg.innerHTML=`<h2>${e.name}</h2>${level(e)}${fig(e)}<h3>למה זה טוב</h3><p>${e.why}</p><h3>מה עובד</h3><p>${e.muscles}</p><h3>איך עושים</h3>${howto(e)}<h3>גרסה קלה יותר</h3><p>${e.easy}</p><button class="go" data-act="close">הבנתי</button>`;
  dlg.onclose=()=>{if(run&&!was&&run.paused)pause()};
  dlg.showModal();dlg.scrollTop=0;
 }
@@ -67,7 +86,7 @@ function info(id){
 function start(ids){
  Sound.unlock();
  const q=[];
- for(let r=0;r<rounds;r++)ids.forEach(id=>q.push({id,work:false,sec:q.length?rest:8},{id,work:true,sec:byId(id).sec}));
+ for(let r=0;r<rounds;r++)ids.forEach(id=>q.push({id,work:false,sec:q.length?rest:10},{id,work:true,sec:byId(id).sec}));
  run={q,i:-1,done:0};
  timer=setInterval(tick,100);wake();next();
 }
@@ -91,6 +110,7 @@ function tick(){
  const ms=run.paused||run.end-Date.now(),n=Math.max(0,Math.ceil(ms/1000));
  document.getElementById('num').textContent=n;
  document.getElementById('prog').style.strokeDashoffset=100-100*Math.max(0,ms)/run.total;
+ document.getElementById('prog').closest('.ring').style.setProperty('--p',1-Math.max(0,ms)/run.total);
  document.getElementById('session').classList.toggle('ending',n<=4);
  if(run.paused)return;
  if(n!==run.sec){run.sec=n;if(n>0&&n<=4)Sound.count(n)}
@@ -111,7 +131,11 @@ function finish(){
 const actions={
  filter:b=>{filter[b.dataset.key]=b.dataset.val;home()},
  pick:b=>{const id=b.dataset.val;picked=picked.includes(id)?picked.filter(x=>x!==id):[...picked,id];home()},
- plan:b=>start(PLANS[b.dataset.val].ids),
+ plan:b=>start(planOf(b.dataset.val).ids),
+ edit:b=>{const k=b.dataset.val,p=planOf(k);picked=[...p.ids];draft=p.name;editing=k[0]==='s'?+k.slice(1):null;filter={floor:'all',goal:'all',level:'all'};home();app.querySelector('.chips').scrollIntoView({block:'center'})},
+ ask:askSave,clear:()=>{reset();home()},
+ save:()=>{const name=dlg.querySelector('#pname').value.trim()||'האימון שלי',p={name,ids:[...picked]};editing===null?saved.push(p):saved[editing]=p;store();reset();dlg.close();home();scrollTo(0,0)},
+ del:()=>{saved.splice(editing,1);store();reset();dlg.close();home()},
  start:()=>start(picked),
  info:b=>info(b.dataset.val),close:()=>dlg.close(),
  pause,next,stop:home,home,
