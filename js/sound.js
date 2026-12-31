@@ -1,20 +1,19 @@
 const Sound=(()=>{
- let ctx,on=true;
+ let ctx,on=localStorageGet('wtb-sound')!=='0';
+ function localStorageGet(k){try{return localStorage.getItem(k)}catch(e){}}
  function tone(f,at=0,dur=.5,vol=.35){
   if(!ctx||!on)return;
-  const t=ctx.currentTime+at,g=ctx.createGain();
-  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  g.connect(ctx.destination);
-  [[1,1],[2,.25],[3,.08]].forEach(([m,a])=>{const o=ctx.createOscillator(),h=ctx.createGain();o.frequency.value=f*m;h.gain.value=a;o.connect(h).connect(g);o.start(t);o.stop(t+dur)});
+  if(ctx.state!=='running')ctx.resume();
+  const t=ctx.currentTime+at,g=ctx.createGain(),o=ctx.createOscillator();
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.frequency.value=f;o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+dur+.02);
  }
- const seq=(notes,gap,dur)=>notes.forEach((f,i)=>tone(f,i*gap,dur));
+ const seq=(n,gap,dur)=>n.forEach((f,i)=>tone(f,i*gap,dur,.22));
  return{
   unlock(){try{if(navigator.audioSession)navigator.audioSession.type='playback';ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){}},
-  toggle(){return on=!on},get on(){return on},
-  count:n=>tone([1175,988,880,831,784][n-1],0,.22,.45),
-  ready:()=>{[392,587,784,988].forEach((f,i)=>tone(f,i*.16,i<3?.35:1.2,.4))},
-  work:()=>seq([523,659,1047],.09,.6),
-  rest:()=>seq([784,523],.22,.9),
-  finish:()=>seq([523,659,784,1047,784,1047],.14,.8)
+  toggle(){on=!on;try{localStorage.setItem('wtb-sound',on?'1':'0')}catch(e){}return on},get on(){return on},
+  count(){tone(660,0,.1,.16);navigator.vibrate?.(20)},
+  ready:()=>seq([988],0,.38),work:()=>seq([988],0,.38),rest:()=>seq([988],0,.38),
+  finish:()=>seq([784,988,1319],.18,.3)
  };
 })();
