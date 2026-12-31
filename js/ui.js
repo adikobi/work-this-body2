@@ -16,8 +16,8 @@ function home(){
  const x=app.querySelector('.filters .chips')?.scrollLeft;
  const list=EXERCISES.filter(e=>['surface','level','cat'].every(k=>filter[k]==='all'||String(e[k])===filter[k]));
  const groups=Object.entries(CATS).map(([c,t])=>{const l=list.filter(e=>e.cat===c);return l.length?`<h3>${t}</h3><div class="grid">${l.map(card).join('')}</div>`:''}).join('');
- app.innerHTML=`<header><img src="icons/logo.png" alt="" onerror="this.remove()"><h1 dir="ltr">work this body</h1><button data-act="settings">הגדרות</button></header>
- <div class="layout"><aside>${week()}<h2>האימונים שלי</h2><div class="plans">${plans.map(row).join('')}</div></aside>
+ app.innerHTML=`
+ <div class="layout"><aside><header><img src="icons/logo.png" alt="" onerror="this.remove()"><h1 dir="ltr">work this body</h1><button data-act="settings">הגדרות</button></header>${week()}<h2>האימונים שלי</h2><div class="plans">${plans.map(row).join('')}</div></aside>
  <section><h2>${editing!==null?'עריכת '+esc(draft):'בניית אימון'}</h2>
  <div class="filters"><button data-act="more" aria-pressed="${filter.surface!=='all'||filter.level!=='all'}">סינון</button>${chips('cat',[['all','הכול'],...Object.entries(CATS)])}</div>
  ${groups||'<p>אין תרגילים בסינון הזה. נסו לשנות אותו.</p>'}</section></div>`+
