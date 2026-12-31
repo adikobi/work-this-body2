@@ -1,6 +1,4 @@
 /* עיצוב חדש: נטען אחרי app.js ומחליף את מסך הבית */
-/* פעם אחת: מחיקת צבעים ששמורים מהעיצוב הכהה */
-try{if(!localStorage.getItem('wtb-light')){Settings.reset();localStorage.setItem('wtb-light','1')}}catch(e){}
 
 const day=d=>d.toLocaleDateString('en-CA');
 function week(){
@@ -37,6 +35,7 @@ Object.assign(actions,{
  filter:b=>{oldFilter(b);if(dlg.open)moreView()},
  settings:()=>open(settingsView),
  num:b=>{b.dataset.key==='rest'?rest=+b.dataset.val:rounds=+b.dataset.val;home();settingsView()},
+ theme:b=>{Settings.mode(b.dataset.val);settingsView()},
  resetColors:()=>{Settings.reset();settingsView()}
 });
 const oldFinish=finish;
