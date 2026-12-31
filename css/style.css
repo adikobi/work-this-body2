@@ -79,3 +79,21 @@ output{position:relative;font-size:46cqw;font-weight:900;font-variant-numeric:ta
 .burst{font-size:8rem;color:var(--moon);animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{from{transform:scale(0) rotate(-180deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.gear{margin-inline-start:auto;font-size:1.6rem;width:48px}
+.plan{position:relative;padding:10px 16px;border-radius:20px 6px}
+.plan>button:first-child{min-height:0;padding-inline-end:36px}
+.plan strong{font-size:1.25rem}
+.plan .edit{position:absolute;top:8px;inset-inline-end:8px;width:40px;min-height:40px;border-radius:50%;background:#0001;display:grid;place-items:center}
+.plan .edit .ic{width:20px;height:20px;align-self:center}
+.grid{padding-bottom:230px}
+.rig{stroke-width:6}.rig .floor{stroke-width:2}
+.dock{gap:8px 16px}
+.seg{display:flex;align-items:center;background:var(--bg);border-radius:99px;padding:3px}
+.seg span{font-size:.8rem;color:var(--mute);padding-inline:10px}
+.seg button{min-width:40px;min-height:40px;border-radius:99px}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.actions{display:flex;justify-content:center;gap:12px;width:100%}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:52px;border-bottom:1px solid var(--line)}
+.row input{width:52px;min-height:36px;margin:0;padding:2px}
+.grow{flex:1}.mini{width:42px;min-height:42px}.danger{color:#ff8a7a}
