@@ -128,3 +128,12 @@ output{position:relative;font-size:44cqw;font-weight:900;font-variant-numeric:ta
 .bar{border:1px solid var(--line)}
 :root[data-theme=dark]{color-scheme:dark;--bg:#111113;--card:#1e1e22;--line:#ffffff1f;--ink:#f4f4f5;--mute:#a1a1aa}
 [data-theme=dark] .rest .stage,[data-theme=dark] .ending .ring{color:#18181b}
+
+/* הפרדה בין הטור הצדדי למסך הראשי */
+@media(min-width:900px){
+aside{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:16px}
+aside h2{margin-top:22px}
+aside .week{margin-top:0;gap:3px}
+aside .week b{background:var(--bg)}
+aside .week .did b{background:var(--ink);color:var(--card)}
+}
