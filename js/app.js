@@ -38,9 +38,10 @@ const reset=()=>{picked=[];editing=null;draft=''};
 /* דמות */
 const pose=s=>s.split(' ').map(p=>p.split(',').map(Number));
 function body(e,p){
+ if(e.face)return faceBody(p);
  const L=(a,b,k)=>`<path d="M${p[a]}L${p[b]}" class="${e.hot.includes(k)?'hot':''}"/>`;
- let far=p[7]?`<g class="far">${L(1,7,'arm')+L(7,8,'arm')+L(2,9,'thigh')+L(9,10,'shin')}</g>`:'';
- return far+L(1,2,'torso')+L(2,5,'thigh')+L(5,6,'shin')+L(1,3,'arm')+L(3,4,'arm')+`<circle cx="${p[0][0]}" cy="${p[0][1]}" r="${e.rig?7:13}"/>`;
+ const far=p[7]?`<g class="far">${L(1,7,'arm')+L(7,8,'arm')+L(2,9,'thigh')+L(9,10,'shin')}</g>`:'';
+ return far+(e.rig?'':L(1,0,'neck'))+L(1,2,'torso')+L(2,5,'thigh')+L(5,6,'shin')+L(1,3,'arm')+L(3,4,'arm')+(p[11]?L(e.tip,11,''):'')+`<circle cx="${p[0][0]}" cy="${p[0][1]}" r="${e.rig?7:13}"/>`;
 }
 const fig=(e,id='')=>e.noFig?'':`<svg class="fig ${e.rig?'rig':''}" viewBox="${e.rig?'0 0 200 140':'0 0 200 200'}" role="img" aria-label="הדגמה: ${e.name}"><path class="floor" d="${e.rig?'M6 131H194':'M10 190H190'}${e.prop||''}"/><g ${id&&`id="${id}"`}>${body(e,pose(e.frames[0]))}</g></svg>`;
 
@@ -62,6 +63,15 @@ function animate(e){
 }
 const stage=e=>`<div class="stage">${fig(e,'live')}<div class="cue" id="cue"></div></div>`;
 const howto=e=>`<ol>${e.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`;
+
+/* הקטנת ההסבר עד שכולו נראה */
+function fitSteps(){
+ const ol=document.querySelector('.session ol');if(!ol)return;
+ let size=28;ol.style.fontSize=size+'px';
+ while(size>12&&ol.scrollHeight>ol.clientHeight)ol.style.fontSize=--size+'px';
+}
+addEventListener('resize',fitSteps);
+document.fonts?.ready.then(fitSteps);
 
 /* מסך הבית */
 const chips=(key,list)=>`<div class="chips">${list.map(([v,t])=>`<button data-act="filter" data-key="${key}" data-val="${v}" aria-pressed="${filter[key]===v}">${t}</button>`).join('')}</div>`;
@@ -112,7 +122,7 @@ function next(){
  <div class="side"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/><circle class="prog" id="prog" cx="60" cy="60" r="54" pathLength="100"/></svg><output id="num">${s.sec}</output></div>
  ${howto(e)}<button class="why" data-act="info" data-val="${e.id}">למה זה טוב?</button></div>
  <div class="controls">${btn('stop',I.stop,'סיום')}${btn('pause',I.pause,'השהיה','big')}${btn('next',I.next,'דילוג')}${s.work?'':btn('more','+15','עוד 15 שניות')}</div></section>`;
- animate(e);
+ animate(e);fitSteps();
  s.work?Sound.work():ready?Sound.ready():Sound.rest();
 }
 function tick(){
