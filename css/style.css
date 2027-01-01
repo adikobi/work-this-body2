@@ -1,4 +1,4 @@
-:root{color-scheme:light;--bg:#f2f2f4;--card:#ffffff;--line:#00000018;--ink:#18181b;--mute:#6e6e76;--moon:#fff46b;--lilac:#cdc3f7;--rest:#bcd3ea;--end:#ffab8f;--hot:#7b61e8}
+:root{color-scheme:light;--bg:#fbf6ec;--card:#fffdf8;--line:#4a2a171f;--ink:#4a2a17;--mute:#856c5c;--moon:#f1dcb8;--lilac:#edcdbc;--rest:#d9dfc6;--end:#f2a98a;--hot:#bd5a33}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:17px/1.45 Heebo,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
 main{max-width:560px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 18px calc(110px + env(safe-area-inset-bottom))}
@@ -121,13 +121,13 @@ output{position:relative;font-size:44cqw;font-weight:900;font-variant-numeric:ta
 .side ol{flex:1 1 0;width:100%;max-width:34em}
 }
 /* מצב כהה לפי הגדרת המכשיר */
-.plan,.play,.burst{color:#18181b}
-.play{color:var(--card);background:#18181b}
-.play{color:#fff;background:#18181b}
+.plan,.play,.burst{color:#3a2012}
+.play{color:var(--card);background:#3a2012}
+.play{color:#fff;background:#3a2012}
 .bar .why{color:var(--ink)}
 .bar{border:1px solid var(--line)}
-:root[data-theme=dark]{color-scheme:dark;--bg:#111113;--card:#1e1e22;--line:#ffffff1f;--ink:#f4f4f5;--mute:#a1a1aa}
-[data-theme=dark] .rest .stage,[data-theme=dark] .ending .ring{color:#18181b}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b130e;--card:#2a1f18;--line:#fbf6ec1f;--ink:#f6ecdd;--mute:#b7a391}
+[data-theme=dark] .rest .stage,[data-theme=dark] .ending .ring{color:#3a2012}
 
 /* הפרדה בין הטור הצדדי למסך הראשי */
 @media(min-width:900px){
@@ -199,18 +199,6 @@ button:active:not(:disabled){scale:.95}
 @keyframes rise{from{opacity:0;translate:0 12px}}
 @media(prefers-reduced-motion:reduce){*,*::backdrop{transition:none!important;animation-duration:.01ms!important}}
 
-/* ---------- מסך פתיחה ---------- */
-#splash{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:#fff46b;color:#18181b;transition:opacity .4s;animation:bail 0s 7s forwards}
-#splash.out{opacity:0;pointer-events:none}
-#splash .anim{width:min(64vw,260px);aspect-ratio:1}
-#splash .word{direction:ltr;font-size:clamp(2.8rem,14vw,4.2rem);font-weight:900;line-height:.92;letter-spacing:-.04em;text-align:left}
-#splash .word span{display:block;opacity:0;translate:0 20px}
-#splash.run .word span{animation:up .5s cubic-bezier(.2,1.4,.4,1) forwards}
-#splash.run .word span:nth-child(2){animation-delay:.25s}
-#splash.run .word span:nth-child(3){animation-delay:.5s}
-#splash p{font-weight:600}
-@keyframes up{to{opacity:1;translate:0 0}}
-@keyframes bail{to{visibility:hidden}}
 .hint{text-align:center;color:var(--mute);font-size:.85rem;margin-top:8px}
 
 /* ---------- פס התקדמות ---------- */
@@ -224,22 +212,66 @@ button:active:not(:disabled){scale:.95}
 .segs i.now{background:var(--hot);transition:width .1s linear}
 
 /* ---------- מסך סיום ---------- */
-.done{position:fixed;inset:0;z-index:3;overflow:auto;justify-content:safe center;gap:10px;text-align:center;background:#fff46b;color:#18181b;padding:max(16px,env(safe-area-inset-top)) 22px max(16px,env(safe-area-inset-bottom))}
+.done{position:fixed;inset:0;z-index:3;overflow:auto;justify-content:safe center;gap:10px;text-align:center;background:#fbf6ec;color:#3a2012;padding:max(16px,env(safe-area-inset-top)) 22px max(16px,env(safe-area-inset-bottom))}
 .done>*{flex:none}
 .brand{font-weight:900;font-size:1.25rem;letter-spacing:-.03em}
 .mark-fig{width:min(44vw,24dvh);animation:pop .6s cubic-bezier(.2,1.5,.4,1) both}
 .mark-fig .disc{fill:#fff}
-.mark-fig .man{fill:none;stroke:#18181b;stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
-.mark-fig .man circle{fill:#18181b;stroke:none}
+.mark-fig .man{fill:none;stroke:#3a2012;stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
+.mark-fig .man circle{fill:#3a2012;stroke:none}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,420px)}
-.stats div{border-radius:22px;padding:10px 4px;background:#cdc3f7}
-.stats div:first-child{background:#fff}.stats div:last-child{background:#bcd3ea}
+.stats div{border-radius:22px;padding:10px 4px;background:#edcdbc}
+.stats div:first-child{background:#fff}.stats div:last-child{background:#d9dfc6}
 .stats b{display:block;font-size:1.8rem;font-weight:900;font-variant-numeric:tabular-nums}
-.done .week{width:min(100%,420px);margin:4px 0;color:#18181b}
-.done .week b{background:#fff;color:#18181b}
-.done .week .today b{box-shadow:inset 0 0 0 2px #18181b}
-.done .week .did b{background:#18181b;color:#fff}
+.done .week{width:min(100%,420px);margin:4px 0;color:#3a2012}
+.done .week b{background:#fff;color:#3a2012}
+.done .week .today b{box-shadow:inset 0 0 0 2px #3a2012}
+.done .week .did b{background:#3a2012;color:#fff}
 .done .week .today.did b{animation:pop .5s .5s cubic-bezier(.2,1.8,.4,1) both}
-.done .go{width:min(100%,420px);background:#18181b;color:#fff}
+.done .go{width:min(100%,420px);background:#3a2012;color:#fff}
 .again{font-weight:900;text-decoration:underline;text-underline-offset:4px}
 @keyframes pop{from{scale:.4;opacity:0}}
+
+/* ---------- מותג ---------- */
+header img{border-radius:14px;width:48px;height:48px;border:1px solid var(--line)}
+header h1,.brand{font-family:Quicksand,Heebo,sans-serif;font-weight:500;letter-spacing:.01em}
+.done .stats div:first-child{background:#f1dcb8}
+.done .brand{display:none}
+.done .mark-logo{width:min(62vw,30dvh,300px);animation:pop .6s cubic-bezier(.2,1.5,.4,1) both}
+
+/* ---------- מסך פתיחה ---------- */
+#splash{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 42%,#fffdf8,#fbf6ec 55%,#f3e6d0);color:#4a2a17;clip-path:circle(150% at 50% 42%);transition:clip-path .7s cubic-bezier(.7,0,.3,1),opacity .35s .35s;animation:bail 0s 8s forwards}
+#splash.out{clip-path:circle(0 at 50% 42%);opacity:0;pointer-events:none}
+#splash svg{width:min(82vw,440px,70dvh)}
+#splash mask path{fill:none;stroke:#fff;stroke-width:52;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:1.03}
+#splash.run mask path{animation:draw 1s cubic-bezier(.45,.05,.35,1) forwards}
+#splash.run .d1{animation-delay:.75s}#splash.run .d2{animation-delay:1.35s;animation-duration:.5s}#splash.run .d3{animation-delay:1.25s;animation-duration:1.2s}
+#splash.run svg{animation:breathe 1s 2.4s ease-in-out}
+#splash .word{font:500 clamp(1.7rem,8vw,2.4rem) Quicksand,Heebo,sans-serif;white-space:nowrap;opacity:0}
+#splash p{opacity:0;letter-spacing:.02em}
+#splash.run .word{animation:word 1s 2s cubic-bezier(.2,.8,.2,1) forwards}
+#splash.run p{animation:up .6s 2.5s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes breathe{50%{scale:1.05}}
+@keyframes word{from{opacity:0;letter-spacing:.35em}to{opacity:1;letter-spacing:.04em}}
+@keyframes up{from{opacity:0;translate:0 10px}to{opacity:.75;translate:0 0}}
+@keyframes bail{to{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#splash mask path{stroke-dashoffset:0}#splash .word,#splash p{opacity:1}}
+
+/* ---------- לחיצה על כפתורים ---------- */
+button{transition:scale .35s cubic-bezier(.3,2,.5,1),background-color .2s,color .2s;-webkit-user-select:none;user-select:none}
+button:active:not(:disabled),button.pressed{scale:.93;transition-duration:.07s}
+.ex .pick.pressed,.plan .name.pressed,.choose.pressed{scale:.97}
+.ripple{position:fixed;overflow:hidden;pointer-events:none;z-index:9}
+.ripple i{position:absolute;border-radius:50%;background:currentColor;opacity:.18;animation:ripple .5s ease-out forwards}
+@keyframes ripple{from{scale:0}to{scale:1;opacity:0}}
+.ex.just .add{animation:pop .4s cubic-bezier(.3,2,.5,1)}
+dialog,dialog::backdrop{cursor:pointer}
+
+/* ---------- גרירה ---------- */
+.rows li{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border-radius:16px;transition:box-shadow .2s,scale .2s,background-color .2s}
+.grip{width:44px;min-height:52px;border-radius:12px;background:var(--bg)}
+#list li.drag{position:relative;z-index:2;scale:1.04;padding-inline:8px;background:var(--moon);color:var(--ink);box-shadow:0 14px 30px #0004;border-color:transparent;cursor:grabbing}
+[data-theme=dark] #list li.drag{background:#4a3527}
+#list.sorting li:not(.drag){opacity:.65}
+.drag-hint{color:var(--mute);font-size:.85rem}
