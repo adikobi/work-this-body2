@@ -26,7 +26,7 @@ function home(){
 }
 
 const moreView=()=>{dlg.innerHTML=`<h2>סינון</h2><h3>ציוד</h3>${chips('surface',[['all','הכול'],['none','בלי שטיח'],['mat','שטיח'],['step','מדרגה']])}<h3>רמה</h3>${chips('level',[['all','הכול'],...Object.entries(LEVELS)])}<button class="go" data-act="close">הצגה</button>`};
-const settingsView=()=>{dlg.innerHTML=`<h2>אימון</h2>${seg('מנוחה (שנ׳)','rest',[5,10,20,30],rest)}${seg('סבבים','rounds',[1,2,3],rounds)}${Settings.html()}`};
+const settingsView=()=>{dlg.innerHTML=`<h2>אימון</h2>${seg('מנוחה (שנ׳)','rest',[5,10,20,30],rest)}${seg('סטים לכל תרגיל','rounds',[1,2,3],rounds)}${Settings.html()}`};
 const open=view=>{dlg.onclose=null;view();if(!dlg.open)dlg.showModal()};
 const {filter:oldFilter}=actions;
 Object.assign(actions,{
