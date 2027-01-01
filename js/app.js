@@ -13,7 +13,9 @@ const level=e=>`<span class="lvl">${bars(e.level)}${LEVELS[e.level]}</span>`;
 /* אימונים: רשימה אחת, אפשר לערוך, לסדר ולמחוק */
 let plans=[],editing=null,draft='',ed=null;
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){}};
-const initPlans=()=>{plans=(read('wtb-plans2')||[...(read('wtb-plans')||[]),...PLANS]).map(p=>({name:p.name,ids:p.ids.map(i=>byId(i)?i:REPLACED[i]).filter(i=>i&&byId(i))})).filter(p=>p.ids.length)};
+const initPlans=()=>{plans=(read('wtb-plans2')||[...(read('wtb-plans')||[]),...PLANS]).map(p=>({name:p.name,ids:p.ids.map(i=>byId(i)?i:REPLACED[i]).filter(i=>i&&byId(i))})).filter(p=>p.ids.length);
+ /* הוספה חד-פעמית של אימון הישיבה למי שכבר שמר אימונים */
+ if(!read('wtb-seated')){const s=PLANS.at(-1);if(!plans.some(p=>p.name===s.name)){plans.push({name:s.name,ids:[...s.ids]});store()}try{localStorage.setItem('wtb-seated','1')}catch(e){}}};
 const store=()=>{try{localStorage.setItem('wtb-plans2',JSON.stringify(plans))}catch(e){alert('לא ניתן לשמור בדפדפן הזה')}};
 const esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
 const pencil=ic('M4 17v3h3L18 9l-3-3zM19.5 7.5 21 6l-3-3-1.5 1.5z');
@@ -88,7 +90,7 @@ function home(){
  <div class="grid">${list.map(e=>{const n=picked.indexOf(e.id)+1;return `<article class="card ${n?'on':''}">
   <button class="pick" data-act="pick" data-val="${e.id}" aria-pressed="${!!n}">${fig(e)}<span class="badge">${n||'+'}</span><strong>${e.name}</strong><small>${e.muscles} · ${e.sec} שנ׳</small>${level(e)}</button>
   <button class="why" data-act="info" data-val="${e.id}">למה זה טוב?</button></article>`}).join('')||'<p>אין תרגילים בסינון הזה.</p>'}</div>
- <div class="dock">${seg('מנוחה (שנ׳)','rest',[5,10,20,30],rest)}${seg('סבבים','rounds',[1,2,3],rounds)}
+ <div class="dock">${seg('מנוחה (שנ׳)','rest',[5,10,20,30],rest)}${seg('סטים לכל תרגיל','rounds',[1,2,3],rounds)}
  <div class="actions">${picked.length?'<button class="why" data-act="ask">שמירה</button><button class="why" data-act="clear">ניקוי</button>':''}
  <button class="go" data-act="start" ${picked.length?'':'disabled'}>${I.play}${picked.length?`התחלה (${picked.length})`:'בחרו תרגילים'}</button></div></div>`;
 }
@@ -106,8 +108,9 @@ function info(id){
 function start(ids){
  Sound.unlock();
  const q=[];
- for(let r=0;r<rounds;r++)ids.forEach(id=>q.push({id,work:false,sec:q.length?rest:10},{id,work:true,sec:byId(id).sec}));
- run={q,i:-1,done:0};
+ /* כל הסטים של תרגיל ברצף, ורק אז התרגיל הבא */
+ ids.forEach((id,x)=>{for(let r=1;r<=rounds;r++)q.push({id,work:false,sec:q.length?rest:10},{id,work:true,sec:byId(id).sec,x,r})});
+ run={q,i:-1,done:0,n:ids.length,sets:rounds};
  timer=setInterval(tick,100);wake();next();
 }
 function next(){
@@ -116,7 +119,7 @@ function next(){
  Object.assign(run,{paused:0,end:Date.now()+s.sec*1000,total:s.sec*1000,sec:s.sec});
  scrollTo(0,0);
  app.innerHTML=`<section class="session ${s.work?'work':'rest'}" id="session">
- <div class="top"><span>${Math.floor(run.i/2)+1} / ${run.q.length/2}</span><b>${s.work?'עובדים':ready?'מתכוננים':'מנוחה'}</b>${btn('mute',Sound.on?I.sound:I.mute,'צליל')}</div>
+ <div class="top"><span>${(x=>`${x.x+1} / ${run.n}${run.sets>1?`, סט ${x.r} מתוך ${run.sets}`:''}`)(run.q[s.work?run.i:run.i+1])}</span><b>${s.work?'עובדים':ready?'מתכוננים':'מנוחה'}</b>${btn('mute',Sound.on?I.sound:I.mute,'צליל')}</div>
  <h1>${s.work?'':'הבא: '}${e.name}</h1>
  ${stage(e)}
  <div class="side"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/><circle class="prog" id="prog" cx="60" cy="60" r="54" pathLength="100"/></svg><output id="num">${s.sec}</output></div>
@@ -143,8 +146,8 @@ function pause(){
 function stop(){clearInterval(timer);cancelAnimationFrame(raf);run=null;lock?.release().catch(()=>{});lock=null}
 async function wake(){try{lock=await navigator.wakeLock.request('screen')}catch(e){}}
 function finish(){
- const n=run.done;stop();Sound.finish();
- app.innerHTML=`<div class="done"><div class="burst">★</div><h1>כל הכבוד!</h1><p>השלמתם ${n} תרגילים.</p><button class="go" data-act="home">חזרה לבית</button></div>`;
+ const n=run.done,unit=run.sets>1?'סטים':'תרגילים';stop();Sound.finish();
+ app.innerHTML=`<div class="done"><div class="burst">★</div><h1>כל הכבוד!</h1><p>השלמתם ${n} ${unit}.</p><button class="go" data-act="home">חזרה לבית</button></div>`;
 }
 
 const keep=()=>ed.name=dlg.querySelector('#pname').value;
