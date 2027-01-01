@@ -12,7 +12,7 @@ const PLANS=[
  {name:'הפסקה מהמסך',note:'צוואר וגב',ids:['chin','side']},
  {name:'חימום',note:'לפני כל אימון',ids:['ankle','legswing','armswing']},
  {name:'שחרור צוואר וגב',note:'לאט ובעדינות',ids:['neckside','neckdiag','neckdown','neckturn','rolls','sidebend','rocks','figure4','kneechest','child']},
- {name:'בישיבה לגיל השלישי',note:'על כיסא יציב',ids:['seated-march','seated-arm-open','seated-arm-raise','seated-press','seated-knee-extension','seated-knee-open','seated-heel-toe','seated-side-bend','seated-twist']}
+ {name:'אימון בישיבה',note:'על כיסא יציב',ids:['seated-march','seated-arm-open','seated-arm-raise','seated-press','seated-knee-extension','seated-knee-open','seated-heel-toe','seated-side-bend','seated-twist']}
 ];
 
 /* One exercise per line. moves: [pose number, seconds, cue]. alt: switch sides halfway */
