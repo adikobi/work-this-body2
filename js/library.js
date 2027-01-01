@@ -1,6 +1,7 @@
 /* ספרייה: קטגוריות ותרגילים נוספים. עובדת יחד עם data.js, בלי קבצים חיצוניים */
-const CATS={warmup:'חימום',relief:'שחרור צוואר וגב',knee:'חיזוק ויציבות רגליים',core:'ליבה ואגן',upper:'חזה וזרועות',posture:'יציבה וגב',hips:'אגן ועכוז',bed:'במיטה',face:'פנים',stretch:'מתיחות'};
+const CATS={warmup:'חימום',relief:'שחרור צוואר וגב',knee:'חיזוק ויציבות רגליים',core:'ליבה ואגן',upper:'חזה וזרועות',posture:'יציבה וגב',hips:'אגן ועכוז',bed:'במיטה',face:'פנים',stretch:'מתיחות',seated:'בישיבה'};
 const PICK={
+seated:'seated-march seated-arm-raise seated-press seated-heel-toe seated-arm-open seated-side-bend seated-twist seated-knee-open',
 warmup:'ankle-circles leg-swings arm-swings cat-cow inchworm',
 relief:'neck-side-stretch neck-diagonal-stretch chin-to-chest neck-turns shoulder-rolls knee-rocks figure-four single-knee-chest standing-side-bend childs-pose-side',
 knee:'sit-to-stand straight-leg-raise wall-sit-double calf-raise quad-set mini-squat seated-knee-extension low-step-down step-downs trail-balance reverse-lunge wall-sit bulgarian',
