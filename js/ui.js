@@ -42,8 +42,3 @@ const oldFinish=finish;
 finish=()=>{if(run.done){const d=new Set(read('wtb-days'));d.add(day(new Date()));try{localStorage.setItem('wtb-days',JSON.stringify([...d].slice(-60)))}catch(e){}}oldFinish()};
 home();
 
-/* לחיצה מחוץ לחלון סוגרת אותו */
-const outside=ev=>{const r=dlg.getBoundingClientRect();return ev.target===dlg&&(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)};
-let downOutside=false;
-dlg.addEventListener('pointerdown',ev=>downOutside=outside(ev));
-dlg.addEventListener('click',ev=>{if(downOutside&&outside(ev))dlg.close()});

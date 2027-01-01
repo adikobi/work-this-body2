@@ -31,6 +31,7 @@ function renderEditor(){
   <div class="seg"><span>סטים לתרגיל</span>${opt('sets',[1,2,3,4])}</div>
   <div class="seg"><span>מנוחה (שנ׳)</span>${opt('rest',[5,10,20,30])}</div>
   <h3>${total()}</h3>
+  <p class="drag-hint">לשינוי הסדר: גררו את הידית, או לחצו לחיצה ארוכה על תרגיל</p>
   <ul class="rows" id="list">${Ed.ids.map((id,n)=>{const e=byId(id);return `<li data-n="${n}">
    <button class="grip" aria-label="שינוי סדר: ${e.name}. גררו, או השתמשו בחיצים">⠿</button>${fig(e)}
    <div class="grow"><b>${e.name}</b><span class="step"><button data-act="edSec" data-val="${id}" data-d="-10" aria-label="פחות זמן">−</button><output>${secOf(id)} שנ׳</output><button data-act="edSec" data-val="${id}" data-d="10" aria-label="יותר זמן">+</button></span></div>
@@ -73,18 +74,35 @@ dlg.addEventListener('close',()=>{
  if(dlg.open||dlg.dataset.kind!=='editor'||!Ed||Ed.done||snap()===Ed.orig)return;
  const d=Ed;toast('השינויים לא נשמרו','חזרה לעריכה',()=>{Ed=d;d.view='list';showEditor()});
 });
-/* גרירה לשינוי סדר: השורה הנגררת נשארת, השכנות זזות סביבה */
+/* גרירה לשינוי סדר: מהידית מיד, או בלחיצה ארוכה על השורה. השורה עוקבת אחרי האצבע והשכנות מפנות מקום */
+let dragging=false;
+dlg.addEventListener('touchmove',ev=>{if(dragging)ev.preventDefault()},{passive:false});
+dlg.addEventListener('contextmenu',ev=>{if(ev.target.closest('#list'))ev.preventDefault()});
 dlg.addEventListener('pointerdown',ev=>{
- const grip=ev.target.closest('.grip');if(!grip)return;
- ev.preventDefault();
- const li=grip.closest('li'),ul=li.parentNode;li.classList.add('drag');
- const over=e=>{
-  const a=li.previousElementSibling,b=li.nextElementSibling,mid=x=>{const r=x.getBoundingClientRect();return r.top+r.height/2};
-  if(a&&e.clientY<mid(a))ul.insertBefore(a,b);else if(b&&e.clientY>mid(b))ul.insertBefore(b,li);
-  const r=dlg.getBoundingClientRect();if(e.clientY<r.top+70)dlg.scrollTop-=12;if(e.clientY>r.bottom-110)dlg.scrollTop+=12;
+ const li=ev.target.closest('#list li'),grip=ev.target.closest('.grip');
+ if(!li||dragging||ev.button||(!grip&&ev.target.closest('button')))return;
+ const ul=li.parentNode,x0=ev.clientX,y0=ev.clientY;
+ let y=y0,top0,scroll0,timer,frame;
+ const place=()=>li.style.translate=`0 ${y-y0+dlg.scrollTop-scroll0-(li.offsetTop-top0)}px`;
+ const swap=()=>{
+  const mid=li.getBoundingClientRect().top+li.offsetHeight/2;
+  for(const [n,up] of [[li.previousElementSibling,true],[li.nextElementSibling,false]]){
+   if(!n)continue;const r=n.getBoundingClientRect(),m=r.top+r.height/2;
+   if(up?mid<m:mid>m){ul.insertBefore(n,up?li.nextSibling:li);n.animate([{translate:`0 ${r.top-n.getBoundingClientRect().top}px`},{translate:'0 0'}],{duration:180,easing:'ease-out'});navigator.vibrate?.(6);place();break}
+  }
  };
- const end=()=>{removeEventListener('pointermove',over);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);Ed.ids=[...ul.children].map(x=>Ed.ids[x.dataset.n]);renderEditor()};
+ const auto=()=>{const r=dlg.getBoundingClientRect(),v=y<r.top+90?-(r.top+90-y)/8:y>r.bottom-130?(y-r.bottom+130)/8:0;if(v){dlg.scrollTop+=v;place();swap()}frame=requestAnimationFrame(auto)};
+ const lift=()=>{dragging=true;top0=li.offsetTop;scroll0=dlg.scrollTop;li.classList.add('drag');ul.classList.add('sorting');navigator.vibrate?.(18);frame=requestAnimationFrame(auto)};
+ const over=e=>{y=e.clientY;if(dragging){place();swap()}else if(Math.hypot(e.clientX-x0,y-y0)>8)end()};
+ const end=()=>{
+  clearTimeout(timer);cancelAnimationFrame(frame);removeEventListener('pointermove',over);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);
+  if(!dragging)return;dragging=false;
+  const a=li.animate([{translate:li.style.translate},{translate:'0 0'}],{duration:160,easing:'ease-out'});li.style.translate='';
+  li.classList.remove('drag');ul.classList.remove('sorting');
+  a.onfinish=()=>{if(!ul.isConnected)return;Ed.ids=[...ul.children].map(c=>Ed.ids[c.dataset.n]);renderEditor()};
+ };
  addEventListener('pointermove',over);addEventListener('pointerup',end);addEventListener('pointercancel',end);
+ if(grip){ev.preventDefault();lift()}else timer=setTimeout(lift,350);
 });
 dlg.addEventListener('keydown',ev=>{
  const grip=ev.target.closest('.grip'),d={ArrowUp:-1,ArrowDown:1}[ev.key];if(!grip||!d)return;

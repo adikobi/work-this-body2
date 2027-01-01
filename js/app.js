@@ -137,7 +137,7 @@ function pause(){
 function stop(){clearInterval(timer);cancelAnimationFrame(raf);run=null;lock?.release().catch(()=>{});lock=null}
 async function wake(){try{lock=await navigator.wakeLock.request('screen')}catch(e){}}
 /* מסך סיום במיתוג של האפליקציה */
-const MARK=`<svg class="mark-fig" viewBox="0 0 200 200" aria-hidden="true"><circle class="disc" cx="100" cy="100" r="92"/><g class="man"><path d="M100 72V118M100 72L74 56L60 30M100 72L126 56L140 30M100 118L86 148L76 180M100 118L114 148L124 180"/><circle cx="100" cy="46" r="15"/></g></svg>`;
+const MARK=`<img class="mark-logo" src="icons/logo-ink.png" alt="work that body">`;
 function finish(){
  const {done,ok,q,t0,idle}=run,sec=Math.round((Date.now()-t0-idle)/1000),exercises=new Set([...ok].map(j=>q[j].x)).size;
  stop();Sound.finish();
